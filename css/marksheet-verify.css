@@ -1,0 +1,33 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f4f4f4; padding: 30px 20px; }
+        .verify-container { max-width: 850px; background: white; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #a70000; }
+        
+        .portal-gate { background-color: #fcf8e3; border: 1px dashed #caa113; padding: 25px; border-radius: 6px; text-align: center; margin-bottom: 30px; }
+        .portal-gate h3 { color: #333; font-size: 16px; margin-bottom: 12px; }
+        .portal-gate input { padding: 10px; width: 260px; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; font-size: 15px; text-align: center; text-transform: uppercase; outline: none; }
+        .portal-gate input:focus { border-color: #a70000; }
+        .portal-gate button { background-color: #a70000; color: white; border: none; padding: 11px 25px; font-size: 14px; font-weight: bold; border-radius: 4px; margin-left: 10px; cursor: pointer; transition: 0.2s; }
+        .portal-gate button:hover { background-color: #7a0000; }
+
+        .result-section { display: none; margin-top: 20px; padding: 25px; border: 2px solid #caa113; border-radius: 8px; background-color: #fffdf9; }
+        .result-header { text-align: center; color: #28a745; font-weight: bold; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; }
+        
+        .header-wrapper { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 5px; width: 100%; }
+        .cert-logo { height: 60px; width: auto; display: block; }
+        .cert-header { color: #a70000; font-size: 30px; font-weight: bold; text-transform: uppercase; }
+        .subtitle { text-align: center; color: #caa113; font-weight: bold; margin-bottom: 25px; font-size: 13px; letter-spacing: 1px; }
+
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; background: white; padding: 15px; border-radius: 4px; border: 1px solid #ddd; }
+        .info-item { font-size: 14px; color: #333; line-height: 1.5; }
+        .info-item strong { color: #555; display: inline-block; width: 120px; }
+
+        .table-container { width: 100%; overflow-x: auto; margin-top: 15px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 10px 8px; text-align: center; border: 1px solid #ccc; font-size: 13px; }
+        th { background-color: #a70000; color: white; font-size: 12px; text-transform: uppercase; }
+        
+        .marksheet-footer { display: flex; justify-content: space-between; margin-top: 30px; align-items: center; padding-top: 20px; border-top: 1px dashed #ccc; }
+        .stamp-status { color: #28a745; font-weight: bold; border: 2px dashed #28a745; padding: 5px 15px; font-size: 14px; text-transform: uppercase; border-radius: 4px; transform: rotate(-2deg); }
+        .signature-block { text-align: center; font-size: 13px; color: #555; font-weight: bold; border-top: 1px solid #333; width: 160px; padding-top: 5px; margin-top: 20px; }
+
+        .no-data { text-align: center; color: red; font-weight: bold; padding: 15px; display: none; background: #fde8e8; border: 1px solid #f8b4b4; border-radius: 4px; }

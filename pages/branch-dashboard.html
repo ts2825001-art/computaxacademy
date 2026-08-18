@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Branch Dashboard - CompuTax Academy</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="../css/branch-dashboard.css">
+
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="../assets/images/logo.png" id="appLogoImg" class="brand-logo-img" alt="Logo"
+                onerror="this.src='https://via.placeholder.com/42'">
+            <div class="sidebar-header-text">
+                <h2>CompuTax Academy</h2>
+                <p id="sidebarBranchIdentity">Branch Portal</p>
+            </div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="javascript:void(0)" class="active menu-tab-btn" onclick="switchTab(event, 'dashboard')"><span
+                        class="menu-link-content"><i class="fa-solid fa-gauge"></i> Dashboard Overview</span></a></li>
+            <li><a href='admission-form.html' target='_blank'><span class="menu-link-content"><i
+                            class="fa-solid fa-user-plus"></i> New Student</span></a></li>
+            <li>
+                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                    <span class="menu-link-content"><i class="fa-solid fa-users"></i> Student Management</span>
+                    <span class="arrow-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="dropdown-container">
+                    <a href="javascript:void(0)" class="menu-tab-btn" onclick="switchTab(event, 'all-students')">All
+                        Registered</a>
+                    <a href="javascript:void(0)" class="menu-tab-btn"
+                        onclick="switchTab(event, 'active-students')">Active Batches</a>
+                    <a href="javascript:void(0)" class="menu-tab-btn"
+                        onclick="switchTab(event, 'deactive-students')">Deactive List</a>
+                    <a href="javascript:void(0)" class="menu-tab-btn" onclick="switchTab(event, 'id-cards')">ID Card
+                        Printing</a>
+                </div>
+            </li>
+            <li>
+                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                    <span class="menu-link-content"><i class="fa-solid fa-indian-rupee-sign"></i> Fee Collection</span>
+                    <span class="arrow-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="dropdown-container">
+                    <a href="javascript:void(0)" class="menu-tab-btn" onclick="switchTab(event, 'fee-collection')">Fee
+                        Manage</a>
+                    <a href="javascript:void(0)" class="menu-tab-btn" onclick="switchTab(event, 'fee-due-list')">Due
+                        List</a>
+                    <a href="javascript:void(0)" class="menu-tab-btn" onclick="switchTab(event, 'fee-history')">Fee
+                        History</a>
+                    <a href="javascript:void(0)" class="menu-tab-btn"
+                        onclick="switchTab(event, 'fee-installments')">Installment Manage</a>
+                </div>
+            </li>
+            <li>
+                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                    <span class="menu-link-content"><i class="fa-solid fa-file-invoice"></i> Marksheet Management</span>
+                    <span class="arrow-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="dropdown-container">
+                    <a href="javascript:void(0)" class="menu-tab-btn"
+                        onclick="switchTab(event, 'marksheet-entry')">Marksheet Entry</a>
+                    <a href="javascript:void(0)" class="menu-tab-btn"
+                        onclick="switchTab(event, 'marksheet-request')">Marksheet Request</a>
+                </div>
+            </li>
+            <li>
+                <button class="dropdown-btn" onclick="toggleDropdown(this)">
+                    <span class="menu-link-content"><i class="fa-solid fa-award"></i> Certificate Management</span>
+                    <span class="arrow-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="dropdown-container">
+                    <a href="javascript:void(0)" class="menu-tab-btn"
+                        onclick="switchTab(event, 'certificate-request')">Certificate Request</a>
+                </div>
+            </li>
+            <li><a href="javascript:void(0)" class="menu-tab-btn" onclick="switchTab(event, 'settings')"><span
+                        class="menu-link-content"><i class="fa-solid fa-gear"></i> Settings & Logo</span></a></li>
+            <li><a href="javascript:void(0)" class="menu-tab-btn" onclick="switchTab(event, 'reports')"><span
+                        class="menu-link-content"><i class="fa-solid fa-chart-line"></i> Reports & Analytics</span></a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logoutBranch()">Logout Session</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-navbar">
+            <div class="branch-welcome">
+                <h3 id="branchWelcomeTitle">Welcome back, Branch Portal</h3>
+            </div>
+            <div class="nav-right-tools">
+                <div class="live-clock-badge" id="liveClock">Loading Clock...</div>
+                <span
+                    style="background-color: #dcfce7; color: #166534; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;">Online</span>
+            </div>
+        </div>
+
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-top"><span class="stat-card-title">Enrolled Students</span>
+                        <div class="stat-icon icon-blue"><i class="fa-solid fa-users"></i></div>
+                    </div>
+                    <div class="stat-value" id="statTotalStudents">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top"><span class="stat-card-title">Total Fee Collection</span>
+                        <div class="stat-icon icon-green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    </div>
+                    <div class="stat-value" id="statTotalCollection">₹ 0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top"><span class="stat-card-title">Pending Balance</span>
+                        <div class="stat-icon icon-amber"><i class="fa-solid fa-clock"></i></div>
+                    </div>
+                    <div class="stat-value" id="statTotalPending">₹ 0</div>
+                </div>
+            </div>
+
+            <div class="dashboard-box">
+                <div class="section-header">
+                    <h4 class="section-title">Recent Registered Students</h4>
+                    <button onclick="switchTab(event, 'all-students')"
+                        style="background: none; border: none; color: #3b82f6; font-weight: 600; cursor: pointer;">View
+                        All ►</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentStudentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="all-students" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">All Registered Students</h3>
+            </div>
+            <div class="dashboard-box">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Father's Name</th>
+                                <th>Mobile</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allStudentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="active-students" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Active Students List</h3>
+            </div>
+            <div class="dashboard-box">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Mobile</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activeStudentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="deactive-students" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Deactive Students List</h3>
+            </div>
+            <div class="dashboard-box">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Mobile</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deactiveStudentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="id-cards" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Student ID Card Generator</h3>
+                <button class="btn-bulk-print" onclick="generateBulkIDCards()">Print Selected ID Cards (A4 3x3
+                    Grid)</button>
+            </div>
+            <div class="dashboard-box">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 40px; text-align: center;"><input type="checkbox" id="selectAllCards"
+                                        onchange="toggleSelectAllCards(this)"></th>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Mobile</th>
+                                <th>Branch</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="idCardTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEE COLLECTION: FEE MANAGE -->
+        <div id="fee-collection" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Fee Manage - All Students</h3>
+            </div>
+            <div class="dashboard-box">
+                <input type="text" id="feeSearchBox" class="search-box-input" placeholder="Search by Roll No or Name..."
+                    oninput="filterFeeManageTable()">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Total Fee</th>
+                                <th>Discount</th>
+                                <th>Paid Fee</th>
+                                <th>Due Fee</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feeManageTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEE DUE LIST -->
+        <div id="fee-due-list" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Student Fee Due List</h3>
+            </div>
+            <div class="dashboard-box">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Total Fee</th>
+                                <th>Discount</th>
+                                <th>Paid Fee</th>
+                                <th>Due Amount</th>
+                                <th>Next Due Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feeDueTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEE HISTORY -->
+        <div id="fee-history" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Fee History & Receipts</h3>
+            </div>
+            <div class="dashboard-box">
+                <input type="text" id="historySearchBox" class="search-box-input"
+                    placeholder="Search receipt or student..." oninput="filterFeeHistoryTable()">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Receipt No.</th>
+                                <th>Date</th>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Branch</th>
+                                <th>Paid Amount</th>
+                                <th>Mode</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feeHistoryTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEE INSTALLMENTS -->
+        <div id="fee-installments" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Fee Installment Manage</h3>
+            </div>
+            <div class="dashboard-box">
+                <input type="text" id="installSearchBox" class="search-box-input" placeholder="Search student..."
+                    oninput="filterInstallmentTable()">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Total Due</th>
+                                <th>Next Due Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="installmentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- MARKSHEET ENTRY -->
+        <div id="marksheet-entry" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Marksheet Entry - All Students</h3>
+            </div>
+            <div class="dashboard-box">
+                <input type="text" id="marksheetSearchBox" class="search-box-input"
+                    placeholder="Search by Roll No or Name..." oninput="filterMarksheetTable()">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marksheetTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- MARKSHEET REQUEST -->
+        <div id="marksheet-request" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Marksheet Requests & Download</h3>
+            </div>
+            <div class="dashboard-box">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marksheetRequestTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- CERTIFICATE REQUEST -->
+        <div id="certificate-request" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Certificate Requests & Download</h3>
+            </div>
+            <div class="dashboard-box">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="certificateRequestTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="settings" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Branch Profile & Logo Management</h3>
+            </div>
+            <div class="form-card">
+                <div class="form-group">
+                    <label>Upload Branch / Academy Logo</label>
+                    <input type="file" id="logoFileInput" accept="image/*">
+                </div>
+            </div>
+        </div>
+
+        <div id="reports" class="tab-content">
+            <div class="section-header">
+                <h3 class="section-title">Reports & Analytics</h3>
+            </div>
+            <div class="dashboard-box">
+                <p>Reports loaded.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- EDIT STUDENT MODAL -->
+    <div id="editStudentModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 700px; text-align: left;">
+            <span style="float: right; font-size: 20px; cursor: pointer; font-weight: bold;"
+                onclick="closeModal()">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 15px;">Edit Student Admission & Document Details</h3>
+            <form onsubmit="saveEditedStudentForm(event)">
+                <input type="hidden" id="editModalIndex">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label>Roll Number / Code</label>
+                        <input type="text" id="editModalRoll" readonly style="background:#e2e8f0;">
+                    </div>
+                    <div class="form-group">
+                        <label>Student Name</label>
+                        <input type="text" id="editModalName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Father's Name</label>
+                        <input type="text" id="editModalFather" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mother's Name</label>
+                        <input type="text" id="editModalMother" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Course</label>
+                        <select id="editModalCourse" required>
+                            <option value="ADCA">ADCA</option>
+                            <option value="DCA">DCA</option>
+                            <option value="Tally Prime">Tally Prime</option>
+                            <option value="GST">GST</option>
+                            <option value="Advanced Excel">Advanced Excel</option>
+                            <option value="Financial Accounting">Financial Accounting</option>
+                            <option value="Computer Fundamentals">Computer Fundamentals</option>
+                            <option value="Typing Course">Typing Course</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Aadhar Number</label>
+                        <input type="text" id="editModalAadhar" maxlength="12">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="editModalDob">
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" id="editModalMobile" maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp Number</label>
+                        <input type="tel" id="editModalWhatsapp" maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Join</label>
+                        <input type="date" id="editModalDoj">
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Address</label>
+                        <textarea id="editModalAddress" style="height:45px;"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Update Student Photo</label>
+                        <input type="file" id="editModalPhotoFile" accept="image/*"
+                            onchange="previewEditImage(event, 'editPhotoPreview')">
+                        <div id="editPhotoPreview" style="margin-top:5px;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Update Aadhaar Card Photo</label>
+                        <input type="file" id="editModalAadharFile" accept="image/*,.pdf"
+                            onchange="previewEditDoc(event, 'editAadhaarPreview', 'aadharPhoto')">
+                        <div id="editAadhaarPreview" style="margin-top:5px;"></div>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Update Education Certificate Photo</label>
+                        <input type="file" id="editModalEduFile" accept="image/*,.pdf"
+                            onchange="previewEditDoc(event, 'editEduPreview', 'eduPhoto')">
+                        <div id="editEduPreview" style="margin-top:5px;"></div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit" style="width:100%; margin-top:15px;">Update Admission
+                    Details</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="idCardModal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="modalPrintContainer"></div>
+            <div style="margin-top: 15px;">
+                <button class="btn-action-sm" id="modalPrintBtn" style="background:#10b981; color:#fff;"
+                    onclick="window.print()">Print Document</button>
+                <button class="btn-action-sm" style="background:#64748b; color:#fff;"
+                    onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/branch-dashboard.js" defer></script>
+
+</body>
+
+</html>

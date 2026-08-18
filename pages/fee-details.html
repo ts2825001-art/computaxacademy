@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Status Portal - CompuTax Academy</title>
+    <link rel="stylesheet" href="../css/fee-details.css">
+
+</head>
+<body>
+
+<div class="fee-container">
+    <h2>COMPUTAX ACADEMY</h2>
+    <div class="subtitle">STUDENT FEE VERIFICATION PORTAL</div>
+    
+    <!-- STUDENT GATEWAY LOGIN -->
+    <div class="portal-gate">
+        <h3>Enter your Roll No to view your fee report:</h3>
+        <input type="text" id="rollSearch" placeholder="e.g. CTA-101">
+        <button onclick="checkStudentFee()">SEARCH REPORT</button>
+    </div>
+
+    <!-- Error Alert Msg -->
+    <div class="no-data" id="errorMsg">⚠️ Invalid Roll Number! Please enter a valid roll number.</div>
+
+    <!-- STUDENT REPORT VIEW SECTION -->
+    <div class="report-section" id="reportView">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Total Fee</th>
+                    <th>Paid Fee</th>
+                    <th>Due Fee</th>
+                    <th>Account Status</th>
+                </tr>
+            </thead>
+            <tbody id="feeTable">
+                <!-- Data Record 1 -->
+                <tr class="student-row" id="row-CTA-101">
+                    <td><strong>CTA-101</strong></td>
+                    <td>Rahul Kumar</td>
+                    <td>ADCA</td>
+                    <td>₹7,500</td>
+                    <td style="color: #28a745; font-weight: bold;">₹4,000</td>
+                    <td style="color: #dc3545; font-weight: bold;">₹3,500</td>
+                    <td><span class="fee-badge status-due">Due Amount</span></td>
+                </tr>
+                <!-- Data Record 2 -->
+                <tr class="student-row" id="row-CTA-102">
+                    <td><strong>CTA-102</strong></td>
+                    <td>Amit Singh</td>
+                    <td>TALLY Prime</td>
+                    <td>₹4,500</td>
+                    <td style="color: #28a745; font-weight: bold;">₹4,500</td>
+                    <td style="color: #28a745; font-weight: bold;">₹0</td>
+                    <td><span class="fee-badge status-paid">Fully Paid</span></td>
+                </tr>
+                <!-- Data Record 3 -->
+                <tr class="student-row" id="row-CTA-103">
+                    <td><strong>CTA-103</strong></td>
+                    <td>Priya Kumari</td>
+                    <td>DCA</td>
+                    <td>₹5,000</td>
+                    <td style="color: #28a745; font-weight: bold;">₹2,000</td>
+                    <td style="color: #dc3545; font-weight: bold;">₹3,000</td>
+                    <td><span class="fee-badge status-due">Due Amount</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="../js/fee-details.js" defer></script>
+
+
+</body>
+</html>

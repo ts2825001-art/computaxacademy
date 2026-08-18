@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=pages/home.html">
+    <title>Redirecting to CompuTax Academy...</title>
+    <script>
+        // Register the Service Worker for 404 routing protection
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').then(function(reg) {
+                console.log('404 Routing protected. Scope:', reg.scope);
+            }).catch(function(err) {
+                console.error('Routing failed:', err);
+            });
+        }
+        window.location.replace("pages/home.html");
+    </script>
+</head>
+<body>
+    <p>Redirecting to CompuTax Academy... If you are not automatically redirected, please <a href="pages/home.html">click here</a>.</p>
+</body>
+</html>

@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f8f8;
+    color: #272727;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.error-container {
+    background: #ffffff;
+    border-top: 6px solid #a70000;
+    border-radius: 12px;
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(167, 0, 0, 0.08);
+}
+
+.error-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border: 2px solid #caa113;
+    border-radius: 50%;
+    padding: 4px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.error-code {
+    font-family: 'Georgia', serif;
+    font-size: 82px;
+    font-weight: 800;
+    color: #a70000;
+    line-height: 1;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 0 #caa113;
+}
+
+.error-title {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #caa113;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.error-message {
+    font-size: 14px;
+    color: #626262;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.redirect-box {
+    background-color: #fff9e8;
+    border: 1px dashed #caa113;
+    color: #7a6108;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+#countdown {
+    color: #a70000;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.btn-home {
+    background-color: #a70000;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 6px;
+    display: inline-block;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 12px rgba(167, 0, 0, 0.2);
+}
+
+.btn-home:hover {
+    background-color: #caa113;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(202, 161, 19, 0.3);
+}
+
+@media (max-width: 480px) {
+    .error-container {
+        padding: 30px 20px;
+    }
+    
+    .error-code {
+        font-size: 64px;
+    }
+}

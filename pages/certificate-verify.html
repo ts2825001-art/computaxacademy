@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification - CompuTax Academy</title>
+    <link rel="stylesheet" href="../css/certificate-verify.css">
+
+</head>
+<body>
+
+<div class="cert-container">
+    <h2>COMPUTAX ACADEMY</h2>
+    <div class="subtitle">OFFICIAL DIGITAL CERTIFICATE VALIDATION PORTAL</div>
+    
+    <div class="portal-gate">
+        <h3>Enter Certificate No. or Roll No to verify:</h3>
+        <input type="text" id="certInput" placeholder="e.g. CERT-2026-01">
+        <button onclick="validateCertificate()">VALIDATE NOW</button>
+    </div>
+
+    <div class="no-data" id="certError">❌ Secure Verification Failed! This record is not registered in the database.</div>
+
+    <div class="cert-card" id="certCard">
+        <div class="cert-success">✓ SECURITY VERIFICATION: GENUINE RECORD FOUND</div>
+        
+        <div class="certificate-inner-design">
+            <div class="cert-gold-double">
+                <div class="header-wrapper">
+                    <img src="../assets/images/logo.png" class="cert-logo" alt="Logo">
+                    <h1 class="cert-main-h">CompuTax Academy</h1>
+                </div>
+                <div class="cert-sub-h">Computer Education | Accounting | Taxation</div>
+                <div class="cert-title-completion">Certificate of Completion</div>
+                <p class="presented-text">This is proudly presented to</p>
+                <div class="student-display-name" id="displayStudentName">------</div>
+                <p class="cert-main-p">has successfully completed the prescribed advanced technical curriculum evaluation program and passed the final board examinations with credit standing in <span class="course-highlight" id="displayCourseName">------</span>.</p>
+                
+                <div class="cert-footer-panel">
+                    <div class="footer-block footer-sig-block"><div class="sig-line-frame"></div><p>Course Coordinator</p></div>
+                    <div class="center-seal-badge">Official<br>ISO Secure<br>Seal</div>
+                    <div class="footer-block footer-sig-block">
+                        <div class="sig-line-frame">
+                            <img src="../assets/images/sig.png" alt="MD Signature">
+                        </div>
+                        <p>Managing Director</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cert-meta-grid">
+            <div><strong>Student Name:</strong> <span id="cName" style="font-weight: bold; color: #a70000;"></span></div>
+            <div><strong>Course Program:</strong> <span id="cCourse" style="font-weight: bold; color: #caa113;"></span></div>
+            <div><strong>Roll Number:</strong> <span id="cRoll"></span></div>
+            <div><strong>Certificate No:</strong> <span id="cNo" style="font-weight: bold;"></span></div>
+            <div><strong>Grade Awarded:</strong> <span id="cGrade" style="color:#28a745; font-weight:bold;"></span></div>
+            <div><strong>Verification:</strong> <span style="color:#28a745; font-weight:bold;">VALID / CERTIFIED</span></div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/certificate-verify.js" defer></script>
+
+</body>
+</html>

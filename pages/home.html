@@ -1,0 +1,409 @@
+<!DOCTYPE html> 
+<html lang="hi"> 
+<head>     
+    <meta charset="UTF-8">     
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">     
+    <title>CompuTax Academy - Learn Today, Achieve Tomorrow</title>     
+    <link rel="stylesheet" href="../css/home.css">
+ 
+</head> 
+<body>     
+    <svg class="sr-only" aria-hidden="true" width="0" height="0">         
+        <symbol id="icon-monitor" viewBox="0 0 64 64">             
+            <rect x="8" y="10" width="48" height="34" rx="3"></rect>             
+            <path d="M24 52h16M32 44v8"></path>             
+            <path d="M17 35l9-9 7 5 11-14"></path>             
+            <circle cx="44" cy="17" r="2" class="fill-gold"></circle>         
+        </symbol>         
+        <symbol id="icon-laptop" viewBox="0 0 64 64">             
+            <path d="M15 12h34a3 3 0 0 1 3 3v28H12V15a3 3 0 0 1 3-3Z"></path>             
+            <path d="M7 48h50l-4 5H11l-4-5Z"></path>             
+            <path d="M24 31l5-5 5 4 7-9"></path>             
+            <path d="M20 9h24l-5-4H25l-5 4Z" class="fill-gold"></path>         
+        </symbol>         
+        <symbol id="icon-tablet" viewBox="0 0 64 64">             
+            <rect x="14" y="7" width="36" height="50" rx="4"></rect>             
+            <circle cx="32" cy="51" r="1.7" class="fill-gold"></circle>             
+            <path d="M22 37l7-8 6 4 7-11"></path>             
+            <path d="M27 41h10v7H27z"></path>         
+        </symbol>         
+        <symbol id="icon-presentation" viewBox="0 0 64 64">             
+            <path d="M12 10h40v34H12z"></path>             
+            <path d="M32 44v8M23 54h18"></path>             
+            <circle cx="26" cy="27" r="5"></circle>             
+            <path d="M31 27h8M21 35h22"></path>         
+        </symbol>         
+        <symbol id="icon-document" viewBox="0 0 64 64">             
+            <path d="M17 7h22l10 10v40H17z"></path>             
+            <path d="M39 7v11h10M23 27h18M23 34h18M23 41h12"></path>             
+            <circle cx="43" cy="45" r="9"></circle>             
+            <path d="M40 41h6M40 45h6M43 41v9"></path>         
+        </symbol>         
+        <symbol id="icon-excel" viewBox="0 0 64 64">             
+            <path d="M24 9h29v46H24z" class="fill-green"></path>             
+            <path d="M29 16h18M29 25h18M29 34h18M29 43h18" stroke="#fff"></path>             
+            <path d="M14 17l22-4v38l-22-4z" class="fill-green"></path>             
+            <path d="M20 27l9 12M29 27l-9 12" stroke="#fff" stroke-width="3"></path>         
+        </symbol>         
+        <symbol id="icon-office" viewBox="0 0 64 64">             
+            <path d="M14 18l22-11 15 8v36L30 58 14 49z" class="fill-yellow"></path>             
+            <path d="M30 18l21-3v36l-21 7z" fill="#fff4c7" stroke="none"></path>         
+        </symbol>         
+        <symbol id="icon-calculator" viewBox="0 0 64 64">             
+            <rect x="13" y="7" width="38" height="50" rx="4"></rect>             
+            <rect x="19" y="13" width="26" height="9" rx="1"></rect>             
+            <path d="M20 30h5M31 30h5M42 30h2M20 39h5M31 39h5M42 39h2M20 48h5M31 48h5M42 48h2"></path>         
+        </symbol>         
+        <symbol id="icon-keyboard" viewBox="0 0 64 64">             
+            <rect x="7" y="13" width="50" height="30" rx="4"></rect>             
+            <path d="M13 20h4M21 20h4M29 20h4M37 20h4M45 20h4M13 27h4M21 27h4M29 27h4M37 27h4M45 27h4M14 35h8M26 35h20"></path>             
+            <path d="M18 49l7-8M46 49l-7-8"></path>             
+            <circle cx="16" cy="51" r="5"></circle>             
+            <circle cx="48" cy="51" r="5"></circle>         
+        </symbol>         
+        <symbol id="icon-person" viewBox="0 0 64 64">             
+            <circle cx="32" cy="19" r="10" class="fill-gold"></circle>             
+            <path d="M14 55c1-15 8-23 18-23s17 8 18 23"></path>             
+            <path d="M23 35l9 8 9-8M32 43v12"></path>         
+        </symbol>     
+    </svg>     
+    <div class="top-bar">         
+        <div>Welcome to CompuTax Academy - Learn Today, Achieve Tomorrow</div>         
+        <div>Email: computaxacademy@gmail.com | Phone: 8102349301</div>     
+    </div>     
+    <div class="sticky-header-wrapper">
+        <header class="main-header">         
+            <div class="logo-section">             
+                <img src="../assets/images/logo.png" alt="CompuTax Academy Logo" onerror="this.style.display='none'">             
+                <div class="logo-text-block">                 
+                    <h1>CompuTax Academy</h1>                 
+                    <p><strong>COMPUTER EDUCATION &nbsp;|&nbsp; ACCOUNTING &nbsp;|&nbsp; TAXATION</strong></p>             
+                </div>         
+            </div>         
+            <div class="header-actions">             
+                <button type="button" class="btn-action student-login-btn" onclick="openModal('studentLoginModal')">Student Login</button>             
+                <button type="button" class="btn-action admission-btn" onclick="openAdmissionForm()">New Admission</button>         
+            </div>     
+        </header>     
+        <nav class="nav-container" aria-label="Main navigation">         
+            <ul class="nav-bar">             
+                <li><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">HOME</a></li>             
+                <li><a href="#about">ABOUT US</a></li>             
+                <li class="dropdown">                 
+                    <a href="javascript:void(0)">COURSES <span class="arrow">▼</span></a>                 
+                    <ul class="dropdown-content">                     
+                        <li><a href="javascript:void(0)" onclick="openCoursesModal('ADCA')">ADCA</a></li>                     
+                        <li><a href="javascript:void(0)" onclick="openCoursesModal('DCA')">DCA</a></li>                     
+                        <li><a href="javascript:void(0)" onclick="openCoursesModal('Tally Prime')">Tally Prime</a></li>                     
+                        <li><a href="javascript:void(0)" onclick="openCoursesModal('Advanced Excel')">Advanced Excel</a></li>                     
+                        <li><a href="javascript:void(0)" onclick="openCoursesModal('CCC')">CCC</a></li>                     
+                        <li><a href="javascript:void(0)" onclick="openCoursesModal()">View All Courses</a></li>                 
+                    </ul>             
+                </li>             
+                <li class="dropdown">                 
+                    <a href="javascript:void(0)">ADMISSION <span class="arrow">▼</span></a>                 
+                    <ul class="dropdown-content">                     
+                        <li><a href="javascript:void(0)" onclick="openAdmissionForm()">Admission Form</a></li>                 
+                    </ul>             
+                </li>             
+                <li class="dropdown">                 
+                    <a href="javascript:void(0)">STUDENT ZONE <span class="arrow">▼</span></a>                 
+                    <ul class="dropdown-content">                     
+                        <li><a href="student-details.html" rel="noopener">Student Details</a></li>                     
+                        <li><a href="fee-details.html" rel="noopener">Fee Details</a></li>                     
+                        <li><a href="marksheet-verify.html"  rel="noopener">Marksheet Verify</a></li>                     
+                        <li><a href="certificate-verify.html" rel="noopener">Certificate Verify</a></li>                 
+                    </ul>             
+                </li>             
+                <li><a href="#gallery">GALLERY</a></li>             
+                <li><a href="javascript:void(0)" onclick="openModal('noticeModal')">NOTICE BOARD</a></li>             
+                <li><a href="javascript:void(0)" onclick="openModal('contactModal')">CONTACT US</a></li>         
+            </ul>     
+        </nav>
+    </div>     
+    <main id="top">         
+        <section class="hero-section">             
+            <div class="hero-content-grid">                 
+                <div class="hero-intro">                     
+                    <h2>LEARN TODAY</h2>                     
+                    <h3>ACHIEVE TOMORROW</h3>                     
+                    <p>Build Skills • Gain Knowledge • Get Success</p>                     
+                    <div class="cta-buttons">                         
+                        <button class="btn-apply" type="button" onclick="openAdmissionForm()">APPLY NOW &nbsp; ►</button>                         
+                        <button class="btn-explore" type="button" onclick="openCoursesModal()">EXPLORE COURSES &nbsp; ►</button>                     
+                    </div>                 
+                </div>                 
+                <div class="hero-image-card">                     
+                    <div class="hero-image">                         
+                        <img src="../assets/images/img.png" alt="Students Group Image" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%22380%22 viewBox=%220 0 520 380%22%3E%3Crect width=%22520%22 height=%22380%22 rx=%2228%22 fill=%22%23fff4e1%22/%3E%3Ccircle cx=%22260%22 cy=%22120%22 r=%2255%22 fill=%22%23c58b00%22/%3E%3Cpath d=%22M150 335c8-105 47-158 110-158s102 53 110 158%22 fill=%22%23a70000%22/%3E%3Ccircle cx=%22135%22 cy=%22170%22 r=%2240%22 fill=%22%23e6b73c%22/%3E%3Cpath d=%22M58 335c6-75 34-116 77-116s71 41 77 116%22 fill=%22%23bd7f00%22/%3E%3Ccircle cx=%22385%22 cy=%22170%22 r=%2240%22 fill=%22%23e6b73c%22/%3E%3Cpath d=%22M308 335c6-75 34-116 77-116s71 41 77 116%22 fill=%22%23bd7f00%22/%3E%3Ctext x=%22260%22 y=%22355%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22white%22%3ELEARN • GROW • SUCCEED%3C/text%3E%3C/svg%3E'">                     
+                    </div>                 
+                </div>                 
+                <section class="popular-courses-panel" id="popular-courses" aria-labelledby="popularCoursesTitle">                     
+                    <div class="courses-heading">                         
+                        <h2 id="popularCoursesTitle"><span class="stars">★</span> OUR POPULAR COURSES <span class="stars">★</span></h2>                     
+                    </div>                     
+                    <div class="course-card-grid">                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('ADCA')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-monitor"></use></svg></span><span>ADCA</span>                         
+                        </button>                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('DCA')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-monitor"></use></svg></span><span>DCA</span>                         
+                        </button>                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('CCC')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-presentation"></use></svg></span><span>CCC</span>                         
+                        </button>                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('Tally Prime')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-tablet"></use></svg></span><span>Tally Prime</span>                         
+                        </button>                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('GST')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-person"></use></svg></span><span>GST</span>                         
+                        </button>                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('Income Tax (ITR)')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-document"></use></svg></span><span>Income Tax<br>(ITR)</span>                         
+                        </button>                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('Advanced Excel')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-excel"></use></svg></span><span>Advanced<br>Excel</span>                         
+                        </button>                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('MS Office')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-office"></use></svg></span><span>MS Office</span>                         
+                        </button>                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('Accounting')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-calculator"></use></svg></span><span>Accounting</span>                         
+                        </button>                         
+                        <button class="course-card" type="button" onclick="openCoursesModal('Typing')">                             
+                            <span class="course-icon-wrap"><svg class="course-icon"><use href="#icon-keyboard"></use></svg></span><span>Typing</span>                         
+                        </button>                     
+                    </div>                     
+                    <div class="course-panel-actions">                         
+                        <button class="course-panel-btn" type="button" onclick="openCoursesModal()">VIEW ALL COURSES &nbsp; ►</button>                     
+                    </div>                 
+                </section>             
+            </div>         
+        </section>         
+        <section class="ad-section" id="about">             
+            <div class="ad-card">                 
+                <div class="ad-content">                     
+                    <span class="ad-badge">SPECIAL OFFER / ADVERTISEMENT</span>                     
+                    <div class="ad-title">Get 30% OFF on ADCA &amp; Tally Prime Courses!</div>                     
+                    <div class="ad-desc">Limited seats available for the new batch. Enroll today and get free study material and certificate support.</div>                 
+                </div>                 
+                <button class="ad-btn" type="button" onclick="openAdmissionForm()">ENROLL NOW</button>             
+            </div>         
+        </section>         
+        <div class="features-bar" id="gallery">             
+            <div><strong>1000+</strong><br>Happy Students</div>             
+            <div><strong>20+</strong><br>Professional Courses</div>             
+            <div><strong>95%</strong><br>Success Rate</div>             
+            <div><strong>100%</strong><br>Practical Training</div>         
+        </div>
+
+        <!-- NEW SECTION: WHY CHOOSE US -->
+        <section class="info-section" id="why-choose-us">
+            <div class="section-title-wrap">
+                <h2>🏆 WHY CHOOSE COMPUTAX ACADEMY</h2>
+                <p>Empowering students with industry-relevant skills and practical job-oriented training.</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-icon">🥇</div>
+                    <h4>Certified Excellence</h4>
+                    <p>ISO certified diploma and certificate programs recognized by major employers nationwide.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🎓</div>
+                    <h4>Expert Trainers</h4>
+                    <p>Learn directly from qualified professionals, chartered accountants, and experienced computer trainers.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">💻</div>
+                    <h4>100% Practical Labs</h4>
+                    <p>Get hands-on experience in modern labs equipped with individual computer systems and internet access.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">💼</div>
+                    <h4>Placement Support</h4>
+                    <p>Our dedicated placement cell helps prepare students for interviews and find relevant career openings.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: STEPS FOR ADMISSION -->
+        <section class="info-section alt-bg" id="admission-steps">
+            <div class="section-title-wrap">
+                <h2>📝 SIMPLE 4-STEP ADMISSION PROCESS</h2>
+                <p>Follow these quick steps to secure your enrollment and launch your professional journey.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h4>Apply Online</h4>
+                    <p>Click "New Admission", fill out the admission form, and submit your registration details.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h4>Select Course</h4>
+                    <p>Choose from our premium programs (ADCA, DCA, Tally Prime, GST, Income Tax, etc.) based on your interest.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h4>Verification</h4>
+                    <p>Upload your basic educational documents, passport size photo, and signature for quick verification.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h4>Start Learning</h4>
+                    <p>Upon verification and branch/admin approval, log in to access your student dashboard and start classes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: TESTIMONIALS -->
+        <section class="info-section" id="testimonials">
+            <div class="section-title-wrap">
+                <h2>💬 WHAT OUR STUDENTS SAY</h2>
+                <p>Hear directly from CompuTax Academy graduates about their learning experience and career growth.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"The ADCA course at CompuTax Academy was a turning point for me. The practical Tally Prime and advanced Excel modules helped me secure an accountant role easily."</p>
+                    <h5>Rahul Sharma</h5>
+                    <span>Alumni (Shahpur Branch)</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Exceptional faculty and detailed study materials. The instructors explain complex taxation and accounting workflows in a simple, practical manner."</p>
+                    <h5>Priya Kumari</h5>
+                    <span>ADCA Student (Sarna Branch)</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"CompuTax Academy offers outstanding computer education. The certificates are ISO verified, and their online verification portal makes it authentic for jobs."</p>
+                    <h5>Amit Kumar</h5>
+                    <span>Tally Prime Graduate</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NEW SECTION: PROFESSIONAL FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <div class="footer-logo-row">
+                    <img src="../assets/images/logo.png" alt="CompuTax Academy Logo" onerror="this.style.display='none'">
+                    <h3>CompuTax Academy</h3>
+                </div>
+                <p>CompuTax Academy is a premier institution specializing in professional computer education, accounting, and taxation courses. We are dedicated to bridging the skill gap and fostering digital excellence.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#top">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#popular-courses">Popular Courses</a></li>
+                    <li><a href="javascript:void(0)" onclick="openAdmissionForm()">Admission Form</a></li>
+                    <li><a href="javascript:void(0)" onclick="openModal('noticeModal')">Notice Board</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Student Zone</h4>
+                <ul class="footer-links">
+                    <li><a href="student-details.html" >Student Details</a></li>
+                    <li><a href="fee-details.html" >Fee Details</a></li>
+                    <li><a href="marksheet-verify.html" >Marksheet Verify</a></li>
+                    <li><a href="certificate-verify.html">Certificate Verify</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p class="contact-line">📍 Sarna - Karnamepur Road - Shahpur, Bihar</p>
+                <p class="contact-line">📞 +91 8102349301</p>
+                <p class="contact-line">✉ computaxacademy@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CompuTax Academy. All Rights Reserved. Designed for Professional Excellence.</p>
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>     
+    <div class="modal-overlay" id="coursesModal" role="dialog" aria-modal="true" aria-labelledby="coursesModalTitle">         
+        <div class="modal-box modal-wide">             
+            <div class="modal-header">                 
+                <span id="coursesModalTitle">COURSE DETAILS</span>                 
+                <button class="close-btn" type="button" aria-label="Close course details" onclick="closeModal('coursesModal')">&times;</button>             
+            </div>             
+            <div class="modal-body">                 
+                <p class="course-modal-intro">Popular courses details below. Click "Apply for this course" to proceed to admission form.</p>                 
+                <div class="course-detail-grid" id="courseDetailGrid"></div>             
+            </div>             
+            <div class="modal-footer"><button class="btn-close-modal" type="button" onclick="closeModal('coursesModal')">Close</button></div>         
+        </div>     
+    </div>     
+    <div class="modal-overlay" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">         
+        <div class="modal-box">             
+            <div class="modal-header">                 
+                <span id="noticeTitle">NOTICE BOARD</span>                 
+                <button class="close-btn" type="button" aria-label="Close notice board" onclick="closeModal('noticeModal')">&times;</button>             
+            </div>             
+            <div class="modal-body">                 
+                <ul class="notice-list">                     
+                    <li class="notice-item"><span class="notice-date">10 OCT 2026</span><span class="notice-new-tag">NEW</span><a href="#" class="notice-link">New batch for Tally Prime with GST starting from next Monday!</a></li>                     
+                    <li class="notice-item"><span class="notice-date">05 OCT 2026</span><span class="notice-new-tag">NEW</span><a href="#" class="notice-link">ADCA Semester Examination Schedule declared for November 2026.</a></li>                     
+                    <li class="notice-item"><span class="notice-date">28 SEP 2026</span><a href="#" class="notice-link">All students must collect their Certificate/Marksheet from the center.</a></li>                     
+                    <li class="notice-item"><span class="notice-date">15 SEP 2026</span><a href="#" class="notice-link">Special Discount offer on Advanced AI and Machine Learning courses.</a></li>                 
+                </ul>             
+            </div>             
+            <div class="modal-footer"><button class="btn-close-modal" type="button" onclick="closeModal('noticeModal')">Close</button></div>         
+        </div>     
+    </div>     
+    <div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">         
+        <div class="modal-box">             
+            <div class="modal-header">                 
+                <span id="contactTitle">CONTACT US</span>                 
+                <button class="close-btn" type="button" aria-label="Close contact details" onclick="closeModal('contactModal')">&times;</button>             
+            </div>             
+            <div class="modal-body">                 
+                <div class="contact-info-card">                     
+                    <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-text"><h5>Phone / Mobile Number</h5><a href="tel:8102349301">+91 8102349301</a></div></div>                     
+                    <div class="contact-item"><div class="contact-icon">✉</div><div class="contact-text"><h5>Email Address</h5><a href="mailto:computaxacademy@gmail.com">computaxacademy@gmail.com</a></div></div>                     
+                    <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-text"><h5>Academy Location</h5><p>Sarna - Karnamepur Road - Shahpur, Bihar</p></div></div>                 
+                </div>             
+            </div>             
+            <div class="modal-footer"><button class="btn-close-modal" type="button" onclick="closeModal('contactModal')">Close</button></div>         
+        </div>     
+    </div>     
+
+    <div class="modal-overlay" id="studentLoginModal" role="dialog" aria-modal="true" aria-labelledby="studentLoginTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span id="studentLoginTitle">STUDENT LOGIN</span>
+                <button class="close-btn" type="button" aria-label="Close student login" onclick="closeModal('studentLoginModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 20px 10px;">
+                <div class="login-box" style="width: 100%; border: none; background: transparent; color: #272727; text-align: left;">
+                    <div style="margin-bottom: 15px;">
+                        <label for="studentCodeInput" style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px; color: #333;">Enrollment Number</label>
+                        <input type="text" id="studentCodeInput" placeholder="Enrollment Number" autocomplete="username" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; background: #fff; color: #333;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="studentPassInput" style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px; color: #333;">DOB Password (DDMMYYYY)</label>
+                        <input type="password" id="studentPassInput" placeholder="DOB Password (DDMMYYYY)" autocomplete="current-password" inputmode="numeric" maxlength="8" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; background: #fff; color: #333;">
+                    </div>
+                    <button type="button" id="studentLoginBtn" onclick="handleStudentLogin()" style="width: 100%; background: #a70000; color: #fff; border: 0; padding: 12px; border-radius: 4px; font-size: 14px; font-weight: 700; cursor: pointer;">LOGIN</button>
+                </div>
+            </div>
+            <div class="modal-footer"><button class="btn-close-modal" type="button" onclick="closeModal('studentLoginModal')">Close</button></div>
+        </div>
+    </div>
+
+    <script src="../js/home.js" defer></script>
+ 
+</body> 
+</html>

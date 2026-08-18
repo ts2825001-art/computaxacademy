@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - CompuTax Academy</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Georgia:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/login-pages.css">
+</head>
+<body>
+    <div class="login-container">
+        <img src="../assets/images/logo.png" alt="CompuTax Academy Logo" class="login-logo" onerror="this.style.display='none'">
+        <h1 class="login-title">CompuTax Academy</h1>
+        <h2 class="login-subtitle">Admin Login Portal</h2>
+        
+        <form id="adminLoginForm" onsubmit="event.preventDefault(); handleAdminLogin();">
+            <div class="form-group">
+                <label for="adminCodeInput">Admin ID</label>
+                <input type="text" id="adminCodeInput" class="form-control" placeholder="Enter Admin ID" required autocomplete="username">
+            </div>
+            
+            <div class="form-group">
+                <label for="adminPassInput">Password</label>
+                <input type="password" id="adminPassInput" class="form-control" placeholder="Enter Password" required autocomplete="current-password">
+            </div>
+            
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+        
+        <a href="home.html" class="back-link">← Back to Home</a>
+    </div>
+
+    <script src="../js/admin-login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html> 
+<html lang="hi"> 
+<head>     
+    <meta charset="UTF-8">     
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">     
+    <title>Admission Form - CompuTax Academy</title>     
+    <link rel="stylesheet" href="../css/admission-form.css">
+ 
+</head> 
+<body> 
+<div class="form-container">     
+    <div class="header-container">         
+        <img src="../assets/images/logo.png" alt="Logo" class="header-logo" onerror="this.src='https://via.placeholder.com/75'">         
+        <h1 class="header-title">CompuTax Academy</h1>          
+    </div>     
+    <div class="form-title">Admission Form</div>          
+    <form id="admissionForm">                  
+        <div class="form-section">             
+            <div class="fields-area">                 
+                <div class="form-group" style="grid-column: span 3;">                     
+                    <label class="required">Select Branch First</label>                     
+                    <select id="branchSelect" name="branchSelect" required onchange="onBranchChange()">                         
+                        <option value="">Loading branches...</option>                     
+                    </select>                 
+                </div>
+
+                <div class="form-group" style="grid-column: span 3;">                     
+                    <label class="required">Student Code</label>                     
+                    <div class="input-prefix-group">                         
+                        <span class="prefix" id="codePrefix">CTA-</span>                         
+                        <input type="text" id="studentCode" name="studentCode" placeholder="Enter Enrollment Number e.g. 101" required>                     
+                    </div>                 
+                </div>                 
+
+                <div class="form-group" style="grid-column: span 3;">                     
+                    <label class="required">Student Name</label>                     
+                    <input type="text" id="studentName" name="studentName" placeholder="Enter Student Full Name" required>                 
+                </div>                                         
+
+                <div class="form-group" style="grid-column: span 3;">                     
+                    <label class="required">Father's Name</label>                     
+                    <input type="text" id="fatherName" name="fatherName" placeholder="Father's Full Name" required>                 
+                </div>                 
+                <div class="form-group" style="grid-column: span 3;">                     
+                    <label class="required">Mother's Name</label>                     
+                    <input type="text" id="motherName" name="motherName" placeholder="Mother's Full Name" required>                 
+                </div>             
+            </div>                                       
+            <div class="photo-sidebar">                 
+                <div class="photo-box" id="photoPreview">                     
+                    Passport Size<br>Photo Here                 
+                </div>                 
+                <label class="required" style="font-size: 11px;">Upload Photo</label>                 
+                <input type="file" id="photoFile" name="photoFile" accept="image/*" required onchange="previewImage(event)">             
+            </div>         
+        </div>         
+        <div class="full-width-grid">                          
+            <div class="form-group">                 
+                <label class="required">Select Course</label>                 
+                <select id="course" name="course" required>                     
+                    <option value="">Select Course</option>                     
+                    <option value="ADCA">ADCA</option>                     
+                    <option value="DCA">DCA</option>                     
+                    <option value="Tally Prime">Tally Prime</option>                     
+                    <option value="GST">GST</option>                     
+                    <option value="Advanced Excel">Advanced Excel</option>                     
+                    <option value="Financial Accounting">Financial Accounting</option>                     
+                    <option value="Computer Fundamentals">Computer Fundamentals</option>                     
+                    <option value="Typing Course">Typing Course</option>                 
+                </select>             
+            </div>             
+            <div class="form-group">                 
+                <label class="required">Aadhar Number</label>                 
+                <input type="text" id="aadhar" name="aadhar" placeholder="12 Digit Aadhar No." pattern="[0-9]{12}" maxlength="12" required>             
+            </div>                                         
+            <div class="form-group">                 
+                <label class="required">Date of Birth</label>                 
+                <input type="date" id="dob" name="dob" required>             
+            </div>                                         
+            <div class="form-group">                 
+                <label class="required">Mobile Number</label>                 
+                <input type="tel" id="mobile" name="mobile" placeholder="10 Digit Number" pattern="[0-9]{10}" maxlength="10" required>             
+            </div>             
+            <div class="form-group">                 
+                <label>WhatsApp Number</label>                 
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="10 Digit Number" pattern="[0-9]{10}" maxlength="10">             
+            </div>             
+            <div class="form-group" style="grid-column: span 2;">                 
+                <label class="required">Address</label>                 
+                <textarea id="address" name="address" placeholder="Enter Complete Address" required></textarea>             
+            </div>             
+            <div class="form-group" style="grid-column: span 2;">                 
+                <label class="required">Date of Join</label>                 
+                <input type="date" id="doj" name="doj" required>             
+            </div>         
+        </div>
+
+        <div class="full-width-grid document-upload-section">             
+            <div class="form-group">                 
+                <label class="required">Upload Aadhar Card Photo</label>                 
+                <input type="file" id="aadharFile" name="aadharFile" accept="image/*,.pdf" required>             
+            </div>             
+            <div class="form-group">                 
+                <label class="required">Upload Education Certificate</label>                 
+                <input type="file" id="educationFile" name="educationFile" accept="image/*,.pdf" required>             
+            </div>         
+        </div>
+
+        <div class="submit-container">             
+            <button type="submit" class="btn-submit" id="submitBtn">Submit Form</button>         
+        </div>     
+    </form> 
+</div> 
+
+<script src="../js/admission-form.js" defer></script>
+ 
+</body> </html>

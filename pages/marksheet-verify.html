@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marksheet Verification - CompuTax Academy</title>
+    <link rel="stylesheet" href="../css/marksheet-verify.css">
+
+</head>
+<body>
+
+<div class="verify-container">
+    <div style="text-align: center; margin-bottom: 10px;">
+        <h2 style="color: #a70000; font-size: 24px;">COMPUTAX ACADEMY</h2>
+        <p style="color: #caa113; font-weight: bold; font-size: 12px;">ONLINE PORTAL</p>
+    </div>
+    
+    <div class="portal-gate">
+        <h3>Enter Marksheet No. or Roll No to verify:</h3>
+        <input type="text" id="rollInput" placeholder="e.g. MS-2026-01">
+        <button onclick="verifyMarksheet()">VERIFY REPORT</button>
+    </div>
+
+    <div class="no-data" id="errorMsg">❌ Verification Failed! This record is not in the database.</div>
+
+    <div class="result-section" id="resultView">
+        <div class="header-wrapper">
+            <img src="../assets/images/logo.png" class="cert-logo" alt="Logo">
+            <h1 class="cert-header">CompuTax Academy</h1>
+        </div>
+        <div class="subtitle">OFFICIAL ONLINE MARKSHEET VERIFICATION SYSTEM</div>
+        
+        <div class="info-grid">
+            <div class="info-item"><strong>Marksheet No:</strong> <span id="resMSNo" style="font-weight: bold; color: #a70000;"></span></div>
+            <div class="info-item"><strong>Roll Number:</strong> <span id="resRoll" style="font-weight: bold;"></span></div>
+            <div class="info-item"><strong>Student Name:</strong> <span id="resName"></span></div>
+            <div class="info-item"><strong>Father's Name:</strong> <span id="resFather"></span></div>
+            <div class="info-item"><strong>Course Program:</strong> <span id="resCourse" style="font-weight: bold; color: #caa113;"></span></div>
+            <div class="info-item"><strong>Session Year:</strong> <span>2025-2026</span></div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="text-align: left; width: 40%;">Subject Modules</th>
+                        <th>Theory Max</th>
+                        <th>Practical Max</th>
+                        <th>Pass Marks</th>
+                        <th>Marks Obtained</th>
+                    </tr>
+                </thead>
+                <tbody id="marksTable">
+                    <!-- Data will come here dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="marksheet-footer">
+            <div class="stamp-status">VERIFIED CERTIFIED</div>
+            <div class="signature-block">Controller of Examination</div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/marksheet-verify.js" defer></script>
+
+</body>
+</html>

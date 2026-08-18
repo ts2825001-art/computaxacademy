@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - CompuTax Academy</title>
+    <link rel="stylesheet" href="../css/student-dashboard.css">
+
+</head>
+<body>
+
+    <!-- 1. LEFT VERTICAL SIDEBAR MENU -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="../assets/images/logo.png" alt="CompuTax Academy Logo" class="sidebar-logo">
+                <div class="sidebar-brand-text">
+                    <h2>CompuTax Academy</h2>
+                    <p>Student Portal</p>
+                </div>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="javascript:void(0)" class="active" onclick="switchTab(event, 'dashboard')">
+                    📊 Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0)" onclick="switchTab(event, 'fee')">
+                    💳 Fee Details
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0)" onclick="switchTab(event, 'idcard')">
+                    🪪 ID Card
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0)" onclick="switchTab(event, 'marksheet')">
+                    📄 Marksheet View & Download
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0)" onclick="switchTab(event, 'certificate')">
+                    🎓 Certificate View & Download
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logoutStudent()">Logout / Close</button>
+        </div>
+    </aside>
+
+    <!-- 2. MAIN CONTENT AREA -->
+    <main class="main-content">
+
+        <!-- Top Header with Student Name -->
+        <div class="top-navbar">
+            <div class="user-welcome">
+                <h3>Welcome Back, <span id="studentName">Rahul Kumar</span>! 👋</h3>
+                <p>Student ID: <strong id="studentIdTag">CTA-101</strong></p>
+            </div>
+            <div>
+                <span style="background-color: #d4edda; color: #155724; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">
+                    ● Active Student
+                </span>
+            </div>
+        </div>
+
+        <!-- SECTION 1: DASHBOARD OVERVIEW -->
+        <div id="dashboard" class="tab-content active">
+            <h3 class="section-title">Dashboard Overview</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Course Enrolled</h4>
+                    <p id="dashboardCourse">Not Assigned</p>
+                </div>
+                <div class="info-card">
+                    <h4>Batch Timing</h4>
+                    <p id="dashboardBatch">Not Assigned</p>
+                </div>
+                <div class="info-card">
+                    <h4>Total Course Duration</h4>
+                    <p id="dashboardDuration">As per course</p>
+                </div>
+                <div class="info-card">
+                    <h4>Current Status</h4>
+                    <p id="dashboardStatus" style="color: green;">Active</p>
+                </div>
+            </div>
+
+            <h4 style="margin-top: 20px; color: #444;">Personal Information</h4>
+            <table>
+                <tr>
+                    <th>Father's Name:</th>
+                    <td id="dashboardFatherName">-</td>
+                </tr>
+                <tr>
+                    <th>Mother's Name:</th>
+                    <td id="dashboardMotherName">-</td>
+                </tr>
+                <tr>
+                    <th>Contact Number:</th>
+                    <td id="dashboardMobile">-</td>
+                </tr>
+                <tr>
+                    <th>Center Name:</th>
+                    <td id="dashboardBranchName">-</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- SECTION 2: FEE DETAILS -->
+        <div id="fee" class="tab-content">
+            <h3 class="section-title">Fee Payment History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Receipt No.</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#REC-2026-01</td>
+                        <td>15 Jan 2026</td>
+                        <td>Admission & Semester-1 Fee</td>
+                        <td>₹3,500</td>
+                        <td><span style="color: green; font-weight: bold;">PAID</span></td>
+                    </tr>
+                    <tr>
+                        <td>#REC-2026-02</td>
+                        <td>10 May 2026</td>
+                        <td>Semester-2 Fee</td>
+                        <td>₹3,500</td>
+                        <td><span style="color: green; font-weight: bold;">PAID</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION 3: ID CARD VIEW & PRINT -->
+        <div id="idcard" class="tab-content">
+            <h3 class="section-title">Digital Student ID Card</h3>
+
+            <div class="id-card-wrap">
+                <div class="id-card-container">
+                    <div class="id-card-header">
+                        <div class="id-institute-brand">
+                            <img src="../assets/images/logo.png" alt="CompuTax Academy Logo" class="id-institute-logo">
+                            <div class="id-institute-text">
+                                <h4>CompuTax Academy</h4>
+                                <p>COMPUTER EDUCATION &nbsp;|&nbsp; ACCOUNTING &nbsp;|&nbsp; TAXATION</p>
+                            </div>
+                        </div>
+                        <div class="id-card-title">STUDENT IDENTITY CARD</div>
+                    </div>
+
+                    <div class="id-card-body">
+                        <img id="idCardPhoto" src="student-photo.jpg" alt="Student Photo" class="id-photo">
+
+                        <h3 id="idCardName" class="id-student-name">Rahul Kumar</h3>
+                        <div class="id-number-badge">
+                            Student ID: <span id="idCardStudentId">CTA-101</span>
+                        </div>
+
+                        <div class="id-details">
+                            <div class="id-detail-row">
+                                <span class="id-detail-label">Father's Name</span>
+                                <span class="id-detail-separator">:</span>
+                                <span class="id-detail-value" id="idCardFatherName">Ramesh Kumar</span>
+                            </div>
+                            <div class="id-detail-row">
+                                <span class="id-detail-label">Mother's Name</span>
+                                <span class="id-detail-separator">:</span>
+                                <span class="id-detail-value" id="idCardMotherName">Sita Devi</span>
+                            </div>
+                            <div class="id-detail-row">
+                                <span class="id-detail-label">Date of Birth</span>
+                                <span class="id-detail-separator">:</span>
+                                <span class="id-detail-value" id="idCardDOB">15 January 2005</span>
+                            </div>
+                            <div class="id-detail-row">
+                                <span class="id-detail-label">Course</span>
+                                <span class="id-detail-separator">:</span>
+                                <span class="id-detail-value" id="idCardCourse">ADCA</span>
+                            </div>
+                        </div>
+
+                        <div class="id-signature-area">
+                            <div class="director-signature">
+                                <img src="../assets/images/sig.png" alt="Director Signature" class="director-sign-image">
+                                <div class="signature-line">Director Signature</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="id-card-footer">
+                        <div class="id-branch-name" id="idCardBranchName">Shahpur Main Center</div>
+                        <div class="id-branch-address" id="idCardBranchAddress">
+                            Sarna - Karnamepur Road, Shahpur, Bihar
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-action" onclick="window.print()">🖨️ Print ID Card</button>
+        </div>
+
+
+
+        <!-- SECTION 4: MARKSHEET VIEW & DOWNLOAD -->
+        <div id="marksheet" class="tab-content">
+            <h3 class="section-title">Marksheet View & Download</h3>
+            <p style="margin-bottom: 15px; color: #555;">Aapki semester examinations ki marksheets yahan available hain:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Semester / Term</th>
+                        <th>Exam Date</th>
+                        <th>Percentage / Grade</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Semester - 1 (Computer Fundamentals & Tally)</td>
+                        <td>March 2026</td>
+                        <td>88% (Grade A+)</td>
+                        <td>
+                            <button class="btn-action" onclick="alert('Downloading Marksheet...')">📥 View & Download PDF</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION 5: CERTIFICATE VIEW & DOWNLOAD -->
+        <div id="certificate" class="tab-content">
+            <h3 class="section-title">Course Certificate</h3>
+            <p style="margin-bottom: 15px; color: #555;">After course completion, you can view and download your official certificate here:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Certificate Name</th>
+                        <th>Issue Date</th>
+                        <th>Certificate No.</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ADCA Course Completion Certificate</td>
+                        <td>Pending / Processing</td>
+                        <td>CTA-CERT-8849</td>
+                        <td>
+                            <button class="btn-action" onclick="alert('Downloading Certificate...')">📥 View & Download Certificate</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- 3. JAVASCRIPT CONTROLS -->
+    <script src="../js/student-dashboard.js" defer></script>
+
+
+</body>
+</html>

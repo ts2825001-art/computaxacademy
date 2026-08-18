@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records - CompuTax Academy</title>
+
+    <link rel="stylesheet" href="../css/student-details.css">
+
+</head>
+
+<body>
+<div class="details-container">
+    <h2>COMPUTAX ACADEMY</h2>
+    <div class="subtitle">STUDENT RECORDS & VERIFICATION</div>
+
+    <div class="role-banner">
+        <div>
+            Logged in as:
+            <strong id="loggedRoleText">Loading...</strong>
+        </div>
+
+        <div class="top-actions">
+            <button class="btn btn-gold" type="button" onclick="refreshRecords()">REFRESH</button>
+            <button class="btn btn-dark" type="button" id="downloadCsvBtn" onclick="downloadStudentsCSV()">DOWNLOAD CSV</button>
+            <button class="btn btn-red" type="button" onclick="goBackToDashboard()">BACK TO DASHBOARD</button>
+        </div>
+    </div>
+
+    <div class="filter-panel">
+        <div class="form-group">
+            <label>Search Student</label>
+            <input
+                type="text"
+                id="studentSearch"
+                placeholder="Enrollment No., Student Name, Father's Name or Mobile"
+                oninput="renderStudentTable()"
+            >
+        </div>
+
+        <div class="form-group" id="adminBranchFilterGroup">
+            <label>Branch</label>
+            <select id="branchFilter" onchange="renderStudentTable()">
+                <option value="ALL">All Branches</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <select id="statusFilter" onchange="renderStudentTable()">
+                <option value="ALL">All Status</option>
+                <option value="approved">Approved</option>
+                <option value="active">Active</option>
+                <option value="pending">Pending</option>
+                <option value="deactive">Deactive</option>
+                <option value="rejected">Rejected</option>
+            </select>
+        </div>
+
+        <button class="btn btn-red" type="button" onclick="clearFilters()">CLEAR</button>
+    </div>
+
+    <div class="branch-readonly-note" id="branchReadonlyNote">
+        Only students of this branch will be visible in the Branch account. Edit, status change, and delete operations can only be performed by the Admin.
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <strong id="totalStudentsCount">0</strong>
+            <span>Visible Students</span>
+        </div>
+
+        <div class="stat-box">
+            <strong id="activeStudentsCount">0</strong>
+            <span>Active / Approved</span>
+        </div>
+
+        <div class="stat-box">
+            <strong id="otherStudentsCount">0</strong>
+            <span>Pending / Deactive / Rejected</span>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Enrollment No.</th>
+                    <th>Student Name</th>
+                    <th>Father's Name</th>
+                    <th>Course</th>
+                    <th>Mobile No.</th>
+                    <th>Branch</th>
+                    <th>DOB</th>
+                    <th>Status</th>
+                    <th id="actionHeader">Admin Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+
+    <div class="no-data" id="noDataMessage">
+        No student records are currently available.
+    </div>
+</div>
+
+<div class="modal-overlay" id="editModal">
+    <div class="modal-card">
+        <h3>Edit Student Record</h3>
+
+        <div class="modal-grid">
+            <div class="form-group">
+                <label>Enrollment Number</label>
+                <input type="text" id="editStudentId" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" id="editStudentName">
+            </div>
+
+            <div class="form-group">
+                <label>Father's Name</label>
+                <input type="text" id="editFatherName">
+            </div>
+
+            <div class="form-group">
+                <label>Mother's Name</label>
+                <input type="text" id="editMotherName">
+            </div>
+
+            <div class="form-group">
+                <label>Course</label>
+                <input type="text" id="editCourse">
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="text" id="editMobile" maxlength="10">
+            </div>
+
+            <div class="form-group">
+                <label>Branch</label>
+                <select id="editBranch"></select>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select id="editStatus">
+                    <option value="approved">Approved</option>
+                    <option value="active">Active</option>
+                    <option value="pending">Pending</option>
+                    <option value="deactive">Deactive</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn btn-gray" type="button" onclick="closeEditModal()">CANCEL</button>
+            <button class="btn btn-red" type="button" onclick="saveEditedStudent()">SAVE CHANGES</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/student-details.js" defer></script>
+
+</body>
+</html>

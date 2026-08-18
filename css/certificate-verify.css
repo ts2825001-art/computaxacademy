@@ -1,0 +1,58 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f4f4f4; padding: 30px 20px; }
+        .cert-container { max-width: 900px; background: white; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid #a70000; }
+        h2 { text-align: center; color: #a70000; margin-bottom: 5px; font-size: 26px; }
+        .subtitle { text-align: center; color: #caa113; font-weight: bold; margin-bottom: 25px; font-size: 14px; }
+        
+        .portal-gate { background-color: #fcf8e3; border: 1px dashed #caa113; padding: 25px; border-radius: 6px; text-align: center; margin-bottom: 30px; }
+        .portal-gate h3 { color: #333; font-size: 16px; margin-bottom: 12px; }
+        .portal-gate input { padding: 10px; width: 240px; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; font-size: 15px; text-align: center; text-transform: uppercase; outline: none; }
+        .portal-gate input:focus { border-color: #a70000; }
+        .portal-gate button { background-color: #a70000; color: white; border: none; padding: 11px 25px; font-size: 14px; font-weight: bold; border-radius: 4px; margin-left: 10px; cursor: pointer; transition: 0.2s; }
+        .portal-gate button:hover { background-color: #7a0000; }
+
+        .cert-card { display: none; margin-top: 20px; padding: 25px; border: 2px solid #caa113; background: #fffdf9; border-radius: 4px; text-align: center; }
+        .cert-success { color: #28a745; font-weight: bold; font-size: 15px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        /* PREMIUM EMBEDDED CERTIFICATE DESIGN FRAME */
+        .certificate-inner-design {
+            width: 100%;
+            max-width: 800px;
+            margin: 15px auto 25px auto;
+            background-color: #fffdf4;
+            border: 15px solid #a70000;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .cert-gold-double {
+            width: 100%;
+            border: 3px double #caa113;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: radial-gradient(circle, rgba(202,161,19,0.02) 10%, transparent 11%);
+            background-size: 12px 15px;
+        }
+        .header-wrapper { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 3px; }
+        .cert-logo { height: 50px; width: auto; }
+        .cert-main-h { color: #a70000; font-size: 32px; font-weight: bold; text-transform: uppercase; font-family: 'Times New Roman', serif; }
+        .cert-sub-h { font-size: 11px; color: #444; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid #caa113; padding-bottom: 4px; width: 85%; }
+        .cert-title-completion { font-family: 'Georgia', serif; font-size: 20px; font-style: italic; color: #caa113; margin-bottom: 15px; }
+        .presented-text { font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .student-display-name { font-size: 28px; font-weight: bold; color: #222; border-bottom: 2px solid #222; padding-bottom: 3px; min-width: 250px; display: inline-block; margin-bottom: 15px; font-style: italic; font-family: 'Times New Roman', serif; }
+        .cert-main-p { font-size: 14px; color: #444; line-height: 1.5; max-width: 600px; margin-bottom: 15px; }
+        .course-highlight { color: #a70000; font-weight: bold; font-size: 16px; }
+        
+        .cert-footer-panel { width: 100%; display: flex; justify-content: space-between; align-items: flex-end; margin-top: 25px; padding: 0 10px; }
+        .footer-sig-block { text-align: center; width: 140px; }
+        .sig-line-frame { height: 35px; border-bottom: 1px solid #777; margin-bottom: 5px; position: relative; display: flex; justify-content: center; align-items: flex-end; }
+        .sig-line-frame img { height: 45px; width: auto; position: absolute; bottom: 12px; mix-blend-mode: multiply; }
+        .footer-sig-block p { font-size: 11px; font-weight: bold; color: #444; text-transform: uppercase; }
+        .center-seal-badge { width: 65px; height: 65px; background: radial-gradient(circle, #ffe066, #caa113); border-radius: 50%; border: 2px dashed #fff; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 9px; text-align: center; text-transform: uppercase; line-height: 1.1; }
+
+        .cert-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; border-top: 1px dashed #caa113; padding-top: 20px; font-size: 14px; text-align: left; color: #333; }
+        .cert-meta-grid strong { color: #555; display: inline-block; width: 120px; }
+        .no-data { text-align: center; color: red; font-weight: bold; padding: 15px; display: none; background: #fde8e8; border: 1px solid #f8b4b4; border-radius: 4px; }
